@@ -1,0 +1,153 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="tars_arena">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+
+    <!-- Outer Boundary Walls (10m x 8m Arena) -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0.0 4.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>10.2 0.2 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>10.2 0.2 1.0</size></box></geometry>
+          <material><ambient>0.35 0.40 0.48 1</ambient><diffuse>0.45 0.50 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0.0 -4.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>10.2 0.2 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>10.2 0.2 1.0</size></box></geometry>
+          <material><ambient>0.35 0.40 0.48 1</ambient><diffuse>0.45 0.50 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>5.0 0.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 8.0 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 8.0 1.0</size></box></geometry>
+          <material><ambient>0.35 0.40 0.48 1</ambient><diffuse>0.45 0.50 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-5.0 0.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 8.0 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 8.0 1.0</size></box></geometry>
+          <material><ambient>0.35 0.40 0.48 1</ambient><diffuse>0.45 0.50 0.58 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Interior Partition Walls (creating North/South passage corridors) -->
+    <model name="partition_north">
+      <static>true</static>
+      <pose>0.0 2.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 2.4 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 2.4 1.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.60 1</ambient><diffuse>0.70 0.70 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="partition_south">
+      <static>true</static>
+      <pose>0.0 -2.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.2 2.4 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 2.4 1.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.60 1</ambient><diffuse>0.70 0.70 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Box Obstacle directly ahead of spawn (tests immediate reactive avoidance) -->
+    <model name="box_center_east">
+      <static>true</static>
+      <pose>1.6 0.0 0.35 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.5 0.7 0.7</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.5 0.7 0.7</size></box></geometry>
+          <material><ambient>0.75 0.30 0.20 1</ambient><diffuse>0.85 0.35 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="box_west_mid">
+      <static>true</static>
+      <pose>-1.8 0.6 0.35 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.6 0.6 0.7</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.7</size></box></geometry>
+          <material><ambient>0.75 0.30 0.20 1</ambient><diffuse>0.85 0.35 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Cylindrical Pillars -->
+    <model name="pillar_ne">
+      <static>true</static>
+      <pose>2.0 1.6 0.45 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>0.9</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>0.9</length></cylinder></geometry>
+          <material><ambient>0.20 0.55 0.70 1</ambient><diffuse>0.25 0.65 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_se">
+      <static>true</static>
+      <pose>1.8 -1.6 0.45 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>0.9</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>0.9</length></cylinder></geometry>
+          <material><ambient>0.20 0.55 0.70 1</ambient><diffuse>0.25 0.65 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_sw">
+      <static>true</static>
+      <pose>-2.0 -1.5 0.45 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>0.9</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>0.9</length></cylinder></geometry>
+          <material><ambient>0.20 0.55 0.70 1</ambient><diffuse>0.25 0.65 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

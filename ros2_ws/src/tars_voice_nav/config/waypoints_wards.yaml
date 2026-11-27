@@ -1,0 +1,64 @@
+# =============================================================================
+# Named Navigation Waypoints for Custom 9-Ward Floorplan (tars_wards.sdf)
+# =============================================================================
+
+waypoints:
+  home:
+    x: -2.7
+    y: -3.2
+    yaw: 0.0
+    description: "Left corridor starting bay"
+
+  office:
+    x: -5.3
+    y: 4.1
+    yaw: 3.1416
+    description: "Ward 1 - Office (Top-Left)"
+
+  kitchen:
+    x: -5.3
+    y: 0.0
+    yaw: 3.1416
+    description: "Ward 2 - Kitchen (Mid-Left)"
+
+  house:
+    x: -5.3
+    y: -4.0
+    yaw: 3.1416
+    description: "Ward 3 - House (Bottom-Left)"
+
+  school:
+    x: 0.0
+    y: -0.1
+    yaw: 0.0
+    description: "Ward 4 - School (Center)"
+
+  office_2:
+    x: 0.0
+    y: 4.3
+    yaw: 0.0
+    description: "Ward 5 - Office 2 (Top-Center)"
+
+  hospital:
+    x: 0.0
+    y: -4.3
+    yaw: 0.0
+    description: "Ward 6 - Hospital (Bottom-Center)"
+
+  market:
+    x: 5.3
+    y: 0.0
+    yaw: 0.0
+    description: "Ward 7 - Market (Mid-Right)"
+
+  shop:
+    x: 5.3
+    y: 4.1
+    yaw: 0.0
+    description: "Ward 8 - Shop (Top-Right)"
+
+  playground:
+    x: 5.3
+    y: -4.0
+    yaw: 0.0
+    description: "Ward 9 - Playground (Bottom-Right)"

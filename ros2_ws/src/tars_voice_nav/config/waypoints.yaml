@@ -1,0 +1,35 @@
+# =============================================================================
+# Named Navigation Waypoints in tars_arena.world (Map Frame)
+# Units: meters (x, y) and radians (yaw)
+# =============================================================================
+
+waypoints:
+  home:
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+    description: "Central starting bay"
+
+  kitchen:
+    x: 3.2
+    y: 2.4
+    yaw: 0.0
+    description: "North-East Kitchen Zone"
+
+  office:
+    x: -3.2
+    y: 2.4
+    yaw: 1.5708
+    description: "North-West Office Zone"
+
+  warehouse:
+    x: 3.2
+    y: -2.4
+    yaw: -1.5708
+    description: "South-East Storage/Warehouse Zone"
+
+  charging_dock:
+    x: -3.2
+    y: -2.4
+    yaw: 3.1416
+    description: "South-West Charging Dock"

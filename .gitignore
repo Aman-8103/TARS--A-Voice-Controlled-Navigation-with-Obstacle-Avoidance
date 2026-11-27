@@ -1,0 +1,21 @@
+# ROS 2 colcon build outputs
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Project Reports & Assignment PDFs (keep local, exclude from Git)
+docs/TARS_Project_Report.pdf
+*.pdf
+

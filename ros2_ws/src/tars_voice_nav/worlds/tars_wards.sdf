@@ -1,0 +1,1005 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="tars_wards">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0.0 -12.5 13.5 0.0 0.80 1.5708</pose>
+      </camera>
+    </gui>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 12 0 0 0</pose>
+      <diffuse>0.92 0.92 0.92 1</diffuse>
+      <specular>0.35 0.35 0.35 1</specular>
+      <attenuation><range>1000</range><constant>0.9</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <direction>-0.35 0.25 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry></collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material><ambient>0.72 0.75 0.79 1</ambient><diffuse>0.78 0.81 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="boundary_north">
+      <static>true</static>
+      <pose>0.000 6.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>14.160 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>14.160 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="boundary_south">
+      <static>true</static>
+      <pose>0.000 -6.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>14.160 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>14.160 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="boundary_west">
+      <static>true</static>
+      <pose>-7.000 0.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 12.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 12.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="boundary_east">
+      <static>true</static>
+      <pose>7.000 0.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 12.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 12.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="div_left_1_2">
+      <static>true</static>
+      <pose>-5.300 2.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.400 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.400 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="div_left_2_3">
+      <static>true</static>
+      <pose>-5.300 -2.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.400 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.400 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="left_wall_1_top">
+      <static>true</static>
+      <pose>-3.600 5.400 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 1.200 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 1.200 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="left_wall_1_2_mid">
+      <static>true</static>
+      <pose>-3.600 2.050 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 2.700 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 2.700 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="left_wall_2_3_mid">
+      <static>true</static>
+      <pose>-3.600 -2.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 2.600 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 2.600 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="left_wall_3_bot">
+      <static>true</static>
+      <pose>-3.600 -5.350 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 1.300 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 1.300 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward5_south">
+      <static>true</static>
+      <pose>0.000 2.600 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.600 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.600 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward5_east">
+      <static>true</static>
+      <pose>1.800 4.300 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 3.400 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 3.400 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward5_west_top">
+      <static>true</static>
+      <pose>-1.800 5.500 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 1.000 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 1.000 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward5_west_bot">
+      <static>true</static>
+      <pose>-1.800 3.100 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 1.000 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 1.000 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward4_north">
+      <static>true</static>
+      <pose>0.000 1.200 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.600 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.600 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward4_south">
+      <static>true</static>
+      <pose>0.000 -1.400 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.600 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.600 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward4_east">
+      <static>true</static>
+      <pose>1.800 -0.100 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 2.600 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 2.600 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward4_west_top">
+      <static>true</static>
+      <pose>-1.800 0.900 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 0.600 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 0.600 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward4_west_bot">
+      <static>true</static>
+      <pose>-1.800 -1.100 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 0.600 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 0.600 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward6_north">
+      <static>true</static>
+      <pose>0.000 -2.800 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.600 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.600 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward6_east">
+      <static>true</static>
+      <pose>1.800 -4.400 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 3.200 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 3.200 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward6_west_top">
+      <static>true</static>
+      <pose>-1.800 -3.200 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 0.800 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 0.800 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="ward6_west_bot">
+      <static>true</static>
+      <pose>-1.800 -5.500 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 1.000 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 1.000 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="div_right_8_7">
+      <static>true</static>
+      <pose>5.300 2.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.400 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.400 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="div_right_7_9">
+      <static>true</static>
+      <pose>5.300 -2.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>3.400 0.160 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>3.400 0.160 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="right_wall_8_top">
+      <static>true</static>
+      <pose>3.600 5.400 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 1.200 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 1.200 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="right_wall_8_7_mid">
+      <static>true</static>
+      <pose>3.600 2.050 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 2.700 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 2.700 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="right_wall_7_9_mid">
+      <static>true</static>
+      <pose>3.600 -2.000 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 2.600 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 2.600 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="right_wall_9_bot">
+      <static>true</static>
+      <pose>3.600 -5.350 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.160 1.300 1.250</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.160 1.300 1.250</size></box></geometry>
+          <material><ambient>0.32 0.38 0.46 1</ambient><diffuse>0.48 0.54 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_1_office">
+      <static>true</static>
+      <pose>-3.600 4.100 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_2_kitchen">
+      <static>true</static>
+      <pose>-3.600 0.000 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_3_house">
+      <static>true</static>
+      <pose>-3.600 -4.000 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_4_school">
+      <static>true</static>
+      <pose>-1.800 -0.100 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_5_office2">
+      <static>true</static>
+      <pose>-1.800 4.300 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_6_hospital">
+      <static>true</static>
+      <pose>-1.800 -4.300 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_7_market">
+      <static>true</static>
+      <pose>3.600 0.000 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_8_shop">
+      <static>true</static>
+      <pose>3.600 4.100 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="lintel_9_playground">
+      <static>true</static>
+      <pose>3.600 -4.000 1.100 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.160 1.400 0.300</size></box></geometry>
+          <material><ambient>0.22 0.28 0.36 1</ambient><diffuse>0.32 0.40 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="office_desk">
+      <static>true</static>
+      <pose>-6.350 5.250 0.325 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.900 0.550 0.650</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.900 0.550 0.650</size></box></geometry>
+          <material><ambient>0.45 0.30 0.18 1</ambient><diffuse>0.45 0.30 0.18 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="office_shelf">
+      <static>true</static>
+      <pose>-6.600 2.850 0.475 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.450 1.100 0.950</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.450 1.100 0.950</size></box></geometry>
+          <material><ambient>0.35 0.24 0.14 1</ambient><diffuse>0.35 0.24 0.14 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="kitchen_counter">
+      <static>true</static>
+      <pose>-6.550 0.000 0.360 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.550 2.200 0.720</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.550 2.200 0.720</size></box></geometry>
+          <material><ambient>0.68 0.52 0.34 1</ambient><diffuse>0.68 0.52 0.34 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="house_sofa">
+      <static>true</static>
+      <pose>-6.450 -5.150 0.300 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.750 1.200 0.600</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.750 1.200 0.600</size></box></geometry>
+          <material><ambient>0.30 0.42 0.55 1</ambient><diffuse>0.30 0.42 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="house_shelf">
+      <static>true</static>
+      <pose>-6.600 -2.750 0.475 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.450 0.950 0.950</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.450 0.950 0.950</size></box></geometry>
+          <material><ambient>0.42 0.28 0.16 1</ambient><diffuse>0.42 0.28 0.16 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="school_desk_a">
+      <static>true</static>
+      <pose>1.100 0.550 0.310 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.750 0.500 0.620</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.750 0.500 0.620</size></box></geometry>
+          <material><ambient>0.58 0.42 0.24 1</ambient><diffuse>0.58 0.42 0.24 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="school_desk_b">
+      <static>true</static>
+      <pose>1.100 -0.750 0.310 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.750 0.500 0.620</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.750 0.500 0.620</size></box></geometry>
+          <material><ambient>0.58 0.42 0.24 1</ambient><diffuse>0.58 0.42 0.24 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="office2_table">
+      <static>true</static>
+      <pose>1.050 5.150 0.325 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.950 0.600 0.650</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.950 0.600 0.650</size></box></geometry>
+          <material><ambient>0.45 0.30 0.18 1</ambient><diffuse>0.45 0.30 0.18 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="office2_shelf">
+      <static>true</static>
+      <pose>1.350 3.350 0.475 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.450 1.000 0.950</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.450 1.000 0.950</size></box></geometry>
+          <material><ambient>0.35 0.24 0.14 1</ambient><diffuse>0.35 0.24 0.14 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="hospital_bed">
+      <static>true</static>
+      <pose>1.000 -5.150 0.290 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.200 0.700 0.580</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.200 0.700 0.580</size></box></geometry>
+          <material><ambient>0.88 0.92 0.96 1</ambient><diffuse>0.88 0.92 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="hospital_cabinet">
+      <static>true</static>
+      <pose>1.300 -3.350 0.425 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.500 0.650 0.850</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.500 0.650 0.850</size></box></geometry>
+          <material><ambient>0.75 0.82 0.88 1</ambient><diffuse>0.75 0.82 0.88 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="market_rack_a">
+      <static>true</static>
+      <pose>6.550 1.150 0.450 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.550 1.100 0.900</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.550 1.100 0.900</size></box></geometry>
+          <material><ambient>0.55 0.38 0.20 1</ambient><diffuse>0.55 0.38 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="market_rack_b">
+      <static>true</static>
+      <pose>6.550 -1.150 0.450 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.550 1.100 0.900</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.550 1.100 0.900</size></box></geometry>
+          <material><ambient>0.55 0.38 0.20 1</ambient><diffuse>0.55 0.38 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="shop_counter">
+      <static>true</static>
+      <pose>6.450 5.200 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.700 1.100 0.750</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.700 1.100 0.750</size></box></geometry>
+          <material><ambient>0.48 0.34 0.22 1</ambient><diffuse>0.48 0.34 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="playground_block_a">
+      <static>true</static>
+      <pose>6.350 -5.250 0.300 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.650 0.650 0.600</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.650 0.650 0.600</size></box></geometry>
+          <material><ambient>0.20 0.70 0.50 1</ambient><diffuse>0.20 0.70 0.50 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="playground_block_b">
+      <static>true</static>
+      <pose>6.350 -2.750 0.300 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.650 0.650 0.600</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.650 0.650 0.600</size></box></geometry>
+          <material><ambient>0.85 0.45 0.20 1</ambient><diffuse>0.85 0.45 0.20 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_bar_sw">
+      <static>true</static>
+      <pose>-3.050 -5.100 0.300 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.550 0.220 0.600</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.550 0.220 0.600</size></box></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_bar_nw">
+      <static>true</static>
+      <pose>-2.550 4.900 0.300 0 0 0.600</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.550 0.220 0.600</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.550 0.220 0.600</size></box></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_bar_center">
+      <static>true</static>
+      <pose>0.000 1.900 0.300 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.850 0.240 0.600</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.850 0.240 0.600</size></box></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_pillar_lw">
+      <static>true</static>
+      <pose>-2.350 -2.000 0.340 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_pillar_lu">
+      <static>true</static>
+      <pose>-3.050 1.800 0.340 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_pillar_ru">
+      <static>true</static>
+      <pose>2.950 2.200 0.340 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_pillar_rm">
+      <static>true</static>
+      <pose>2.450 0.200 0.340 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="violet_pillar_rl">
+      <static>true</static>
+      <pose>2.400 -2.200 0.340 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.220</radius><length>0.680</length></cylinder></geometry>
+          <material><ambient>0.50 0.12 0.82 1</ambient><diffuse>0.62 0.20 0.96 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_1_office">
+      <static>true</static>
+      <pose>-5.300 4.100 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_1_office.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_2_kitchen">
+      <static>true</static>
+      <pose>-5.300 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_2_kitchen.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_3_house">
+      <static>true</static>
+      <pose>-5.300 -4.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_3_house.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_4_school">
+      <static>true</static>
+      <pose>0.000 -0.100 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_4_school.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_5_office2">
+      <static>true</static>
+      <pose>0.000 4.300 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_5_office2.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_6_hospital">
+      <static>true</static>
+      <pose>0.000 -4.300 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_6_hospital.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_7_market">
+      <static>true</static>
+      <pose>5.300 0.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_7_market.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_8_shop">
+      <static>true</static>
+      <pose>5.300 4.100 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_8_shop.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sign_9_playground">
+      <static>true</static>
+      <pose>5.300 -4.000 0.003 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1.75 0.65 0.004</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_9_playground.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_1_office">
+      <static>true</static>
+      <pose>-3.600 4.100 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_1_office.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_2_kitchen">
+      <static>true</static>
+      <pose>-3.600 0.000 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_2_kitchen.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_3_house">
+      <static>true</static>
+      <pose>-3.600 -4.000 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_3_house.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_4_school">
+      <static>true</static>
+      <pose>-1.800 -0.100 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_4_school.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_5_office2">
+      <static>true</static>
+      <pose>-1.800 4.300 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_5_office2.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_6_hospital">
+      <static>true</static>
+      <pose>-1.800 -4.300 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_6_hospital.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_7_market">
+      <static>true</static>
+      <pose>3.600 0.000 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_7_market.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_8_shop">
+      <static>true</static>
+      <pose>3.600 4.100 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_8_shop.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="door_sign_9_playground">
+      <static>true</static>
+      <pose>3.600 -4.000 1.12 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.19 1.15 0.28</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+            <pbr><metal>
+              <albedo_map>model://tars_ward_signs/materials/textures/ward_9_playground.png</albedo_map>
+              <roughness>0.8</roughness><metalness>0.0</metalness>
+            </metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

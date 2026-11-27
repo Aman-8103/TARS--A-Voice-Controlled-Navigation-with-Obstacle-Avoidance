@@ -1,0 +1,35 @@
+# =============================================================================
+# Named Navigation Waypoints for standard turtlebot3_world (Map Frame)
+# Useful on ROS 2 Jazzy / Gazebo Harmonic default turtlebot3_world
+# =============================================================================
+
+waypoints:
+  home:
+    x: -2.0
+    y: -0.5
+    yaw: 0.0
+    description: "TurtleBot3 World Spawn Bay"
+
+  kitchen:
+    x: 1.5
+    y: 1.0
+    yaw: 0.0
+    description: "North-East Zone"
+
+  office:
+    x: -1.2
+    y: 1.4
+    yaw: 1.5708
+    description: "North-West Zone"
+
+  warehouse:
+    x: 1.6
+    y: -1.1
+    yaw: -1.5708
+    description: "South-East Zone"
+
+  charging_dock:
+    x: -0.5
+    y: -1.6
+    yaw: 3.1416
+    description: "South Charging Zone"

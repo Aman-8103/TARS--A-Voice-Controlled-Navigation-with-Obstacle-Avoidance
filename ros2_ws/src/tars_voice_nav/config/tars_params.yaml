@@ -1,0 +1,60 @@
+# =============================================================================
+# TARS Voice-Controlled Navigation & Obstacle Avoidance Configuration
+# =============================================================================
+
+voice_command_node:
+  ros__parameters:
+    # Set to true to capture live microphone audio with Vosk.
+    # Set to false for headless/text-topic or CLI simulation mode.
+    use_microphone: true
+    # Path to extracted Vosk English small model directory.
+    # Leave empty to auto-search ~/vosk_models/vosk-model-small-en-us-0.15
+    vosk_model_path: ""
+    sample_rate: 16000
+    audio_block_size: 4000
+    # Optional wake word (e.g., "tars"). Leave empty "" to accept direct commands.
+    wake_word: ""
+    # Use constrained Vosk grammar for higher recognition accuracy.
+    use_constrained_grammar: true
+    # Default motion speeds (m/s and rad/s) — 2x faster profile
+    default_linear_speed: 0.36
+    default_angular_speed: 1.10
+    min_linear_speed: 0.12
+    max_linear_speed: 0.48
+    # Command timeout in seconds for finite turns/steps (0.0 = continuous until stop)
+    turn_duration_sec: 1.2
+
+obstacle_avoidance_node:
+  ros__parameters:
+    # Control loop rate (Hz)
+    control_rate_hz: 15.0
+    # LiDAR safety distance thresholds (meters)
+    stop_distance: 0.40          # Hard stop / pivot zone
+    caution_distance: 0.80       # Velocity scaling & reactive steering zone
+    clear_distance: 0.95         # Hysteresis distance to return to CLEAR
+    rear_stop_distance: 0.32     # Rear protection during reverse motion
+    # Robot physical & kinematic constraints (2x speed profile)
+    max_linear_vel: 0.45
+    max_angular_vel: 1.80
+    avoidance_angular_vel: 1.10
+    avoidance_creep_vel: 0.08
+    # Sector angular half-widths (degrees)
+    front_half_angle_deg: 35.0
+    side_max_angle_deg: 105.0
+    # Timeout (sec) before zeroing stale velocity commands
+    cmd_timeout_sec: 1.0
+    # Bypass safety shield ONLY if explicitly needed (never recommended)
+    safety_enabled: true
+    # Frame ID for RViz safety visualization markers
+    marker_frame_id: "base_link"
+
+nav2_commander_node:
+  ros__parameters:
+    # Path to waypoints YAML (empty = use package config/waypoints.yaml)
+    waypoints_file: ""
+    goal_timeout_sec: 120.0
+    default_frame_id: "map"
+
+telemetry_monitor_node:
+  ros__parameters:
+    report_rate_hz: 2.0
