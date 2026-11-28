@@ -5,6 +5,14 @@
 
 ---
 
+## Live Simulation Demo
+
+![TARS Voice Navigation Demo](docs/TARS%20Demo.gif)
+
+*Live Gazebo Harmonic + RViz2 + Nav2 autonomous voice-guided traversal with 5-sector LiDAR obstacle avoidance across the 9-ward environment.*
+
+---
+
 ## System Architecture
 
 ```mermaid
@@ -127,6 +135,7 @@ TARS- A Voice-Controlled Navigation with Obstacle Avoidance/
 ├── README.md
 ├── ROS_Robotics_Simulation_Individual_Projects (1).pdf
 ├── docs/
+│   ├── TARS Demo.gif                   # Live Gazebo + RViz2 simulation demo GIF
 │   ├── TARS_Project_Report.pdf         # Final academic report with architecture & plots
 │   └── SIMULATION_GUIDE.md             # Setup, simulation & demo guide
 ├── ros2_ws/
